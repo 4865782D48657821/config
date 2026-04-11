@@ -24,9 +24,8 @@ Mein persönliches, reproduzierbares Setup für eine produktive Terminal-Umgebun
 
 ### 1. Repository klonen
 ```bash
-git clone [https://github.com/4865782D48657821/config.git](https://github.com/4865782D48657821/config.git) ~/ConfigurationFiles
-cd ~/ConfigurationFiles
-``
+git clone [https://github.com/4865782D48657821/config.git](https://github.com/4865782D48657821/config.git)
+```
 
 ### 2. Home Manager anwenden
 Stelle sicher, dass in der home.nix der Username auf fast gesetzt ist.
