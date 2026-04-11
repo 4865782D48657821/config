@@ -3,18 +3,27 @@
 {
   programs.helix = {
     enable = true;
-    
+
+    themes = {
+      catppuccin_frappe = {
+        inherits = "catppuccin_frappe";
+        "ui.background" = { bg = "none"; };
+        "ui.window" = { bg = "none"; };
+        "ui.statusline" = { bg = "none"; };
+      };
+    };
+
     # Standard-Einstellungen
     settings = {
       theme = "catppuccin_frappe";
-      
+
       editor = {
         line-number = "relative";
         cursorline = true;
         color-modes = true;
         idle-timeout = 50; # Schnelleres Popup für Autovervollständigung
         true-color = true;
-        
+
         cursor-shape = {
           insert = "bar";
           normal = "block";
@@ -32,9 +41,9 @@
         };
 
         statusline = {
-          left = ["mode" "spinner"];
-          center = ["file-name"];
-          right = ["diagnostics" "selections" "position" "file-encoding" "spacer" "file-type"];
+          left = [ "mode" "spinner" ];
+          center = [ "file-name" ];
+          right = [ "diagnostics" "selections" "position" "file-encoding" "spacer" "file-type" ];
           separator = "│";
           mode.normal = "NORMAL";
           mode.insert = "INSERT";
@@ -58,6 +67,10 @@
         }
         {
           name = "rust";
+          auto-format = true;
+        }
+        {
+          name = "go";
           auto-format = true;
         }
       ];
