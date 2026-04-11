@@ -6,6 +6,7 @@
     ./zellij.nix
     ./zsh.nix
     ./helix.nix
+    ./btop.nix
   ];
 
 
