@@ -37,6 +37,8 @@
     gh # GitHub CLI
   ];
 
+  wayland.windowManager.sway.config.terminal = "foot";
+
   # Home Manager Version (nicht ändern, außer bei System-Upgrades)
   home.stateVersion = "23.11";
 
