@@ -20,6 +20,11 @@ Mein persönliches, reproduzierbares Setup für eine produktive Terminal-Umgebun
 | `zellij.nix` | Layouts & Keybinds für den Multiplexer |
 | `helix.nix` | Editor-Settings & LunarVim-Style Keybinds |
 
+
+## Vorschau
+
+<img width="1470" height="923" alt="Image" src="https://github.com/user-attachments/assets/40598661-fcde-4793-b542-eb03fcae6685" />
+
 ## 🚀 Installation
 
 ### 1. Repository klonen
