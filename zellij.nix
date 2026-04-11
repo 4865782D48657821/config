@@ -4,7 +4,7 @@
   programs.zellij = {
     enable = true;
     # Aktiviert die automatische Integration in die Shell
-    enableZshIntegration = true; 
+    enableZshIntegration = true;
 
     # Hier fügen wir deine KDL-Konfiguration als Text ein
     settings = {
@@ -13,7 +13,7 @@
       pane_frames = false;
       default_layout = "compact";
       show_startup_tips = false;
-      
+
       # Die Themes müssen in Nix meist separat definiert werden, 
       # damit Zellij sie findet.
       themes.catppuccin-frappe = {
@@ -163,16 +163,36 @@
               bind "Alt Shift p" { ToggleGroupMarking; }
               bind "Ctrl q" { Quit; }
           }
-          shared_except "locked" "move" { bind "Ctrl h" { SwitchToMode "move"; } }
-          shared_except "locked" "session" { bind "Ctrl o" { SwitchToMode "session"; } }
-          shared_except "locked" "scroll" "search" "tmux" { bind "Ctrl b" { SwitchToMode "tmux"; } }
-          shared_except "locked" "scroll" "search" { bind "Ctrl s" { SwitchToMode "scroll"; } }
-          shared_except "locked" "tab" { bind "Ctrl t" { SwitchToMode "tab"; } }
-          shared_except "locked" "pane" { bind "Ctrl p" { SwitchToMode "pane"; } }
-          shared_except "locked" "resize" { bind "Ctrl n" { SwitchToMode "resize"; } }
-          shared_except "normal" "locked" "entersearch" { bind "enter" { SwitchToMode "normal"; } }
-          shared_except "normal" "locked" "entersearch" "renametab" "renamepane" { bind "esc" { SwitchToMode "normal"; } }
-          shared_among "pane" "tmux" { bind "x" { CloseFocus; SwitchToMode "normal"; } }
+          shared_except "locked" "move" {
+              bind "Ctrl h" { SwitchToMode "move"; }
+        }
+          shared_except "locked" "session" {
+              bind "Ctrl o" { SwitchToMode "session"; }
+        }
+          shared_except "locked" "scroll" "search" "tmux" {
+           bind "Ctrl b" { SwitchToMode "tmux"; }
+           }
+          shared_except "locked" "scroll" "search" {
+           bind "Ctrl s" { SwitchToMode "scroll"; }
+            }
+          shared_except "locked" "tab" {
+           bind "Ctrl t" { SwitchToMode "tab"; }
+            }
+          shared_except "locked" "pane" {
+           bind "Ctrl p" { SwitchToMode "pane"; }
+            }
+          shared_except "locked" "resize" {
+           bind "Ctrl n" { SwitchToMode "resize"; }
+           }
+          shared_except "normal" "locked" "entersearch" {
+           bind "enter" { SwitchToMode "normal"; }
+            }
+          shared_except "normal" "locked" "entersearch" "renametab" "renamepane" {
+           bind "esc" { SwitchToMode "normal"; }
+            }
+          shared_among "pane" "tmux" {
+           bind "x" { CloseFocus; SwitchToMode "normal"; }
+            }
           shared_among "scroll" "search" {
               bind "PageDown" { PageScrollDown; }
               bind "PageUp" { PageScrollUp; }

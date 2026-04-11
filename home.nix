@@ -12,7 +12,7 @@
 
   # Benutzername und Home-Verzeichnis
   home.username = "fast";
-  home.homeDirectory = "/home/fast"; 
+  home.homeDirectory = "/home/fast";
 
   home.sessionVariables = {
     EDITOR = "hx";
@@ -38,7 +38,7 @@
   ];
 
   # Home Manager Version (nicht ändern, außer bei System-Upgrades)
-  home.stateVersion = "23.11"; 
+  home.stateVersion = "23.11";
 
   # Home Manager lässt sich selbst verwalten
   programs.home-manager.enable = true;
