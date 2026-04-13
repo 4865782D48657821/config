@@ -14,10 +14,12 @@ in
     enable = true;
     systemd.enable = true;
 
+
     config = {
       modifier = mod;
       terminal = term;
       menu = menu;
+      bars = [ ];
 
       input = {
         "*" = {
@@ -125,29 +127,12 @@ in
       default_border none
       default_floating_border none
 
-      include /etc/sway/config.d/*
-
-      mode "resize" {
-          bindsym ${left} resize shrink width 10px
-          bindsym ${down} resize grow height 10px
-          bindsym ${up} resize shrink height 10px
-          bindsym ${right} resize grow width 10px
-
-          bindsym Left resize shrink width 10px
-          bindsym Down resize grow height 10px
-          bindsym Up resize shrink height 10px
-          bindsym Right resize grow width 10px
-
-          bindsym Return mode "default"
-          bindsym Escape mode "default"
-      }
     '';
   };
 
   home.packages = with pkgs; [
     foot
     wmenu
-    swaynag
     grim
     brightnessctl
     pulseaudio
