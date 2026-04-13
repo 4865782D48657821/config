@@ -7,6 +7,7 @@
     ./zsh.nix
     ./helix.nix
     ./btop.nix
+    ./sway.nix
   ];
 
 
@@ -14,17 +15,9 @@
   home.username = "fast";
   home.homeDirectory = "/home/fast";
 
-  home.sessionVariables = {
-    EDITOR = "hx";
-    VISUAL = "hx";
-  };
-
   # Git so konfigurieren, dass es Helix für Commits nutzt
   programs.git = {
     enable = true;
-    extraConfig = {
-      core.editor = "hx";
-    };
   };
 
 
@@ -35,12 +28,15 @@
     ripgrep
     bat
     gh # GitHub CLI
+    glow
+    wl-clipboard
+    foot
   ];
 
   wayland.windowManager.sway.config.terminal = "foot";
 
   # Home Manager Version (nicht ändern, außer bei System-Upgrades)
-  home.stateVersion = "23.11";
+  home.stateVersion = "25.11";
 
   # Home Manager lässt sich selbst verwalten
   programs.home-manager.enable = true;

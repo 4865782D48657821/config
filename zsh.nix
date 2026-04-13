@@ -27,7 +27,7 @@
       enable = true;
       plugins = [ "git" ];
       # Theme leer lassen, da Starship übernimmt
-      theme = ""; 
+      theme = "";
     };
 
     # Deine Aliase
@@ -37,11 +37,11 @@
       air = "~/bin/air";
       google = "sh opendict.sh";
       gi = "~/bin/gi.sh";
-      
+
       # Eza-Aliase (übersetzt aus deinem Script)
       l = "eza -hl --hyperlink --header --icons --octal-permissions -a";
       tree = "eza -hl --git --git-repos -T --hyperlink --header --icons --octal-permissions --git-ignore -L=2 -a";
-      
+
       # Bat (wird oben konfiguriert, Alias zur Sicherheit)
       bat = "bat --theme='Catppuccin Frappe'";
     };

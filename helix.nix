@@ -3,6 +3,7 @@
 {
   programs.helix = {
     enable = true;
+    defaultEditor = true;
 
     themes = {
       catppuccin_frappe = {

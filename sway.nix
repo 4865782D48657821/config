@@ -1,0 +1,155 @@
+{ config, pkgs, ... }:
+
+let
+  mod = "Mod4";
+  left = "h";
+  down = "j";
+  up = "k";
+  right = "l";
+  term = "foot";
+  menu = "wmenu-run";
+in
+{
+  wayland.windowManager.sway = {
+    enable = true;
+    systemd.enable = true;
+
+    config = {
+      modifier = mod;
+      terminal = term;
+      menu = menu;
+
+      input = {
+        "*" = {
+          xkb_layout = "de";
+        };
+      };
+
+      fonts = {
+        names = [ "FiraCode Nerd Font" ];
+        size = 11.0;
+      };
+
+      keybindings = {
+        "${mod}+Return" = "exec ${term}";
+        "${mod}+Shift+q" = "kill";
+        "${mod}+d" = "exec ${menu}";
+        "${mod}+Shift+c" = "reload";
+        "${mod}+Shift+e" =
+          "exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'";
+
+        "${mod}+${left}" = "focus left";
+        "${mod}+${down}" = "focus down";
+        "${mod}+${up}" = "focus up";
+        "${mod}+${right}" = "focus right";
+
+        "${mod}+Left" = "focus left";
+        "${mod}+Down" = "focus down";
+        "${mod}+Up" = "focus up";
+        "${mod}+Right" = "focus right";
+
+        "${mod}+Shift+${left}" = "move left";
+        "${mod}+Shift+${down}" = "move down";
+        "${mod}+Shift+${up}" = "move up";
+        "${mod}+Shift+${right}" = "move right";
+
+        "${mod}+Shift+Left" = "move left";
+        "${mod}+Shift+Down" = "move down";
+        "${mod}+Shift+Up" = "move up";
+        "${mod}+Shift+Right" = "move right";
+
+        "${mod}+1" = "workspace number 1";
+        "${mod}+2" = "workspace number 2";
+        "${mod}+3" = "workspace number 3";
+        "${mod}+4" = "workspace number 4";
+        "${mod}+5" = "workspace number 5";
+        "${mod}+6" = "workspace number 6";
+        "${mod}+7" = "workspace number 7";
+        "${mod}+8" = "workspace number 8";
+        "${mod}+9" = "workspace number 9";
+        "${mod}+0" = "workspace number 10";
+
+        "${mod}+Shift+1" = "move container to workspace number 1";
+        "${mod}+Shift+2" = "move container to workspace number 2";
+        "${mod}+Shift+3" = "move container to workspace number 3";
+        "${mod}+Shift+4" = "move container to workspace number 4";
+        "${mod}+Shift+5" = "move container to workspace number 5";
+        "${mod}+Shift+6" = "move container to workspace number 6";
+        "${mod}+Shift+7" = "move container to workspace number 7";
+        "${mod}+Shift+8" = "move container to workspace number 8";
+        "${mod}+Shift+9" = "move container to workspace number 9";
+        "${mod}+Shift+0" = "move container to workspace number 10";
+
+        "${mod}+b" = "splith";
+        "${mod}+v" = "splitv";
+        "${mod}+s" = "layout stacking";
+        "${mod}+w" = "layout tabbed";
+        "${mod}+e" = "layout toggle split";
+        "${mod}+f" = "fullscreen";
+        "${mod}+Shift+space" = "floating toggle";
+        "${mod}+space" = "focus mode_toggle";
+        "${mod}+a" = "focus parent";
+
+        "${mod}+Shift+minus" = "move scratchpad";
+        "${mod}+minus" = "scratchpad show";
+
+        "${mod}+r" = "mode resize";
+
+        "--locked XF86AudioMute" = "exec pactl set-sink-mute @DEFAULT_SINK@ toggle";
+        "--locked XF86AudioLowerVolume" = "exec pactl set-sink-volume @DEFAULT_SINK@ -5%";
+        "--locked XF86AudioRaiseVolume" = "exec pactl set-sink-volume @DEFAULT_SINK@ +5%";
+        "--locked XF86AudioMicMute" = "exec pactl set-source-mute @DEFAULT_SOURCE@ toggle";
+        "--locked XF86MonBrightnessDown" = "exec brightnessctl set 5%-";
+        "--locked XF86MonBrightnessUp" = "exec brightnessctl set 5%+";
+        "Print" = "exec grim";
+      };
+
+      floating = {
+        modifier = "${mod} normal";
+      };
+
+      gaps = {
+        inner = 8;
+        outer = 4;
+        smartGaps = true;
+        smartBorders = "on";
+      };
+
+      window = {
+        border = 2;
+        titlebar = false;
+      };
+    };
+
+    extraConfig = ''
+      default_border none
+      default_floating_border none
+
+      include /etc/sway/config.d/*
+
+      mode "resize" {
+          bindsym ${left} resize shrink width 10px
+          bindsym ${down} resize grow height 10px
+          bindsym ${up} resize shrink height 10px
+          bindsym ${right} resize grow width 10px
+
+          bindsym Left resize shrink width 10px
+          bindsym Down resize grow height 10px
+          bindsym Up resize shrink height 10px
+          bindsym Right resize grow width 10px
+
+          bindsym Return mode "default"
+          bindsym Escape mode "default"
+      }
+    '';
+  };
+
+  home.packages = with pkgs; [
+    foot
+    wmenu
+    swaynag
+    grim
+    brightnessctl
+    pulseaudio
+  ];
+}
