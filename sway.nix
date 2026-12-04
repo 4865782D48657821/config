@@ -106,7 +106,7 @@ in
         "--locked XF86AudioMicMute" = "exec pactl set-source-mute @DEFAULT_SOURCE@ toggle";
         "--locked XF86MonBrightnessDown" = "exec brightnessctl set 5%-";
         "--locked XF86MonBrightnessUp" = "exec brightnessctl set 5%+";
-        "Print" = "exec grim";
+        "Print" = "exec ${pkgs.grim}/bin/grim ~/screenshot-$(date +%Y-%m-%d_%H-%M-%S-%N).png";
       };
 
       floating = {
