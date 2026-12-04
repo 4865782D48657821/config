@@ -22,8 +22,11 @@ Mein persönliches, reproduzierbares Setup für eine produktive Terminal-Umgebun
 
 
 ## Vorschau
+<img width="1680" height="1050" alt="screenshot-2026-12-04_19-33-19-519738529" src="https://github.com/user-attachments/assets/180b89e7-e946-466a-869f-2dd6b5a63423" />
 
-<img width="1470" height="923" alt="Image" src="https://github.com/user-attachments/assets/40598661-fcde-4793-b542-eb03fcae6685" />
+<img width="1680" height="1050" alt="screenshot-2026-12-04_19-36-52-436196206" src="https://github.com/user-attachments/assets/2798ca99-2833-4007-9b2c-76e911dfafa7" />
+<img width="1680" height="1050" alt="screenshot-2026-12-04_19-39-28-316652940" src="https://github.com/user-attachments/assets/2bd2b5b6-fddb-4551-8947-f32890ec0b18" />
+
 
 ## 🚀 Installation
 
