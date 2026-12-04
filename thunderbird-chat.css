@@ -1,0 +1,56 @@
+/* Embedded chat transcript, including the bundled message style variants. */
+:root {
+  color-scheme: dark !important;
+  background: #101010 !important;
+  color: #e6e6e6 !important;
+  scrollbar-color: #454545 #101010 !important;
+}
+body, #Chat {
+  background: #101010 !important;
+  color: #e6e6e6 !important;
+}
+body, p, .ib-msg-txt {
+  font-family: "FiraCode Nerd Font", "Fira Code", monospace !important;
+}
+.bubble, .messages-group {
+  background: #191919 !important;
+  color: #e6e6e6 !important;
+  border-color: #454545 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.bubble.outgoing, .messages-group.outgoing {
+  background: #262626 !important;
+}
+.bubble > .indicator {
+  background-image: none !important;
+}
+.pseudo, .ib-sender, .ib-nick {
+  color: #e6e6e6 !important;
+  background: transparent !important;
+}
+.outgoing .pseudo, .outgoing .ib-sender {
+  color: #ff6670 !important;
+}
+.date, .time, .event, .event .message-style, .context, .ib-nick[left] {
+  color: #969696 !important;
+}
+.mention .ib-msg-txt {
+  color: #ff6670 !important;
+}
+a:any-link {
+  color: #ff6670 !important;
+}
+a:hover {
+  color: #e6e6e6 !important;
+}
+hr {
+  border-color: #454545 !important;
+}
+#unread-ruler {
+  border-top-color: #e32732 !important;
+}
+::selection {
+  background: #454545 !important;
+  color: #ffffff !important;
+}

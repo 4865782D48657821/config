@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   mod = "Mod4";
@@ -34,6 +34,9 @@ in
 
       keybindings = {
         "${mod}+Return" = "exec ${term}";
+        "${mod}+o" = "exec ${pkgs.obsidian}/bin/obsidian";
+        "${mod}+Shift+b" = "exec ${config.programs.firefox.package}/bin/firefox";
+        "${mod}+Shift+t" = "exec ${pkgs.thunderbird}/bin/thunderbird";
         "${mod}+Shift+q" = "kill";
         "${mod}+d" = "exec ${menu}";
         "${mod}+Shift+c" = "reload";
@@ -118,6 +121,12 @@ in
       };
 
       window = {
+        commands = [
+          { criteria.app_id = "(?i)^firefox$"; command = "fullscreen enable"; }
+          { criteria = { class = "(?i)^firefox$"; window_role = "browser"; }; command = "fullscreen enable"; }
+          { criteria.app_id = "(?i)^obsidian$"; command = "fullscreen enable"; }
+          { criteria = { class = "(?i)^obsidian$"; window_type = "normal"; }; command = "fullscreen enable"; }
+        ];
         border = 2;
         titlebar = false;
       };

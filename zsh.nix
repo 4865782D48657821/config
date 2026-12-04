@@ -53,12 +53,25 @@
     '';
 
     # Alles was am Ende der .zshrc stehen muss (wie starship init)
-    initExtra = ''
+    initContent = ''
       # Falls du ghcup manuell installiert hast:
       [ -f "$HOME/.ghcup/env" ] && source "$HOME/.ghcup/env"
       
       # Starship wird automatisch durch 'programs.starship.enableZshIntegration' 
       # aus der vorherigen Nachricht eingebunden, du musst es hier nicht manuell eval'en.
+      
+      readtext() {
+        local name="$1"
+
+        bat "notes/$name.md"
+        firefox --new-tab "pdf/$name.pdf" &
+      }
+      worktext() {
+        local name="$1"
+
+        firefox --new-tab "pdf/$name.pdf" &
+        hx "notes/$name.md"
+      }
     '';
   };
 }

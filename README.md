@@ -39,3 +39,32 @@ Stelle sicher, dass in der home.nix der Username auf fast gesetzt ist.
 # Initialer Switch
 home-manager switch -f home.nix
 ```
+
+## Open WebUI
+
+`open-webui.nix` startet ein Slim-Image mit rootless Podman als
+systemd-User-Service. `open-webui.Containerfile` fixiert das Basisimage und
+NumPy auf 2.3.5, da neuere NumPy-Wheels auf dem Core 2 Duo nicht starten.
+Das Image wird beim ersten Start gebaut; lokale KI-Pakete werden nicht
+über Nix installiert.
+Nach `sudo nixos-rebuild switch` startet der Dienst bei der Anmeldung.
+Bei einem separaten Home-Manager-Switch lässt er sich mit
+`systemctl --user enable --now open-webui.service` starten.
+
+Weboberfläche: <http://127.0.0.1:8080>. Beim ersten Aufruf ein Konto
+anlegen und den Modellanbieter unter den Admin-Einstellungen konfigurieren.
+Die Daten liegen unter `~/.local/share/open-webui`, Logs sind mit
+`journalctl --user -u open-webui.service` erreichbar.
+
+Ollama auf tc2 ist unter `http://192.168.10.12:11434` angebunden.
+Der Service liest `~/.config/open-webui/database.env` (Modus `0600`) für
+`PGVECTOR_DB_URL` und die Remote-Embedding-Einstellungen. Diese Datei
+enthält das Datenbankpasswort und gehört nicht ins Repository.
+Weitere Dienste und Zugangsdaten lassen sich in den Admin-Einstellungen
+eintragen. Für Dokumentensuche mit Slim sind zusätzlich externe Embeddings
+und PostgreSQL/pgvector nötig; PDF-/Office-Extraktion benötigt einen externen
+Extractor.
+
+Für Image-Updates den Basisimage-Digest in `open-webui.Containerfile`
+aktualisieren und die Nix-Konfiguration erneut anwenden. Der Dienst baut
+das abgeleitete Image vor dem Start; unveränderte Builds nutzen den Cache.

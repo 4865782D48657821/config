@@ -1,0 +1,145 @@
+/* ThinkPad palette from the local Sway, Foot and Helix configuration.
+   Applied to application UI only; email content keeps its original formatting. */
+:root {
+  color-scheme: dark !important;
+  --layout-background-0: #101010 !important;
+  --layout-background-1: #191919 !important;
+  --layout-background-2: #262626 !important;
+  --layout-background-3: #262626 !important;
+  --layout-background-4: #454545 !important;
+  --layout-color-0: #e6e6e6 !important;
+  --layout-color-1: #e6e6e6 !important;
+  --layout-color-2: #969696 !important;
+  --layout-color-3: #969696 !important;
+  --layout-border-0: #262626 !important;
+  --layout-border-1: #454545 !important;
+  --layout-border-2: #454545 !important;
+  --selected-item-color: #e32732 !important;
+  --selected-item-text-color: #ffffff !important;
+  --sidebar-background-color: #191919 !important;
+  --sidebar-text-color: #e6e6e6 !important;
+  --sidebar-highlight-background-color: #e32732 !important;
+  --sidebar-highlight-text-color: #ffffff !important;
+  --sidebar-border-color: #454545 !important;
+  --toolbar-bgcolor: #191919 !important;
+  --toolbar-color: #e6e6e6 !important;
+  --lwt-accent-color: #101010 !important;
+  --lwt-text-color: #e6e6e6 !important;
+  --toolbar-field-background-color: #101010 !important;
+  --toolbar-field-color: #e6e6e6 !important;
+  --toolbar-field-border-color: #454545 !important;
+  --toolbar-field-focus-border-color: #e32732 !important;
+  --focus-outline-color: #e32732 !important;
+  --button-border-radius: 2px !important;
+  --button-primary-background-color: #e32732 !important;
+  --button-primary-hover-background-color: #bc2029 !important;
+  --button-primary-active-background-color: #981a22 !important;
+  --button-primary-text-color: #ffffff !important;
+  --button-primary-border-color: #e32732 !important;
+  --button-link-text-color: #ff6670 !important;
+  --new-folder-color: #ff6670 !important;
+  --unread-color: #e6e6e6 !important;
+  --tree-view-bg: #101010 !important;
+  --tree-view-color: #e6e6e6 !important;
+  --listbox-focused-selected-bg: #e32732 !important;
+  --listbox-selected-bg: #454545 !important;
+  --listbox-selected-color: #ffffff !important;
+  --listbox-hover: #262626 !important;
+  --tabline-color: #e32732 !important;
+  --tabs-toolbar-background-color: #101010 !important;
+  --splitter-color: #454545 !important;
+  accent-color: #e32732 !important;
+}
+
+/* UI typography follows GTK/Sway; message bodies are separate documents. */
+body, window, page, dialog, panel, menupopup,
+button, input, select, textarea, tree, richlistbox {
+  font-family: "FiraCode Nerd Font", "Fira Code", monospace !important;
+}
+
+#messengerBody, #threadPane, #threadTree {
+  background-color: #101010 !important;
+  color: #e6e6e6 !important;
+}
+#folderPane, #spacesToolbar, #unifiedToolbar, #tabs-toolbar,
+#quickFilterBar, #messageHeader, #status-bar {
+  background-color: #191919 !important;
+  color: #e6e6e6 !important;
+}
+#folderTree li > .container, #threadTree tr, .card-container {
+  border-radius: 2px !important;
+}
+#folderTree li.selected > .container {
+  background-color: #e32732 !important;
+  color: #ffffff !important;
+}
+.tabmail-tab[selected] .tab-background {
+  background: #262626 !important;
+  border-top: 2px solid #e32732 !important;
+  border-radius: 0 !important;
+}
+button, input, select, textarea, menupopup, panel {
+  border-radius: 2px !important;
+}
+
+/* Chat uses XUL panels in the main window and a separate transcript document. */
+#chatTabPanel {
+  --imbox-selected-text-color: #ffffff !important;
+  --imbox-selected-background-color: #e32732 !important;
+  --imgroup-selected-background-color: #262626 !important;
+  background-color: #101010 !important;
+  color: #e6e6e6 !important;
+}
+#chatTabPanel :is(.im-placeholder-screen, .convBox, .conv-messages, .browser) {
+  background-color: #101010 !important;
+  color: #e6e6e6 !important;
+}
+#chatTabPanel :is(#listPaneBox, #contactlistbox, #contextPane, #nicklist,
+  #logTree, #conv-toolbar, .conv-top-info, .conv-nicklist-header,
+  .conv-logs-header-label, .conv-bottom, .encryption-container) {
+  background-color: #191919 !important;
+  color: #e6e6e6 !important;
+  border-color: #454545 !important;
+}
+#chatTabPanel :is(#contactlistbox, #nicklist) > richlistitem {
+  border-radius: 2px !important;
+}
+#chatTabPanel :is(#contactlistbox, #nicklist) > richlistitem:not([selected="true"]):hover {
+  background-color: #262626 !important;
+}
+#chatTabPanel :is(#contactlistbox, #nicklist) > richlistitem[selected="true"] {
+  background-color: #e32732 !important;
+  color: #ffffff !important;
+  border-color: #e32732 !important;
+}
+#chatTabPanel :is(.contactStatusText, .convStatusText, .conv-counter,
+  #nicklist > richlistitem[inactive]:not([selected="true"]) > label) {
+  color: #969696 !important;
+}
+#chatTabPanel richlistitem[selected="true"] :is(label, .contactStatusText, .convStatusText) {
+  color: #ffffff !important;
+}
+#chatTabPanel richlistitem[attention]:not([selected="true"]) {
+  color: #ff6670 !important;
+}
+#chatTabPanel .convUnreadTargetedCount {
+  background-color: #e32732 !important;
+  color: #ffffff !important;
+  border-radius: 2px !important;
+}
+#chatTabPanel :is(.conv-textbox, .conv-counter, .statusMessageInput) {
+  background-color: #101010 !important;
+  color: #e6e6e6 !important;
+  border-color: #454545 !important;
+  border-radius: 2px !important;
+  caret-color: #ff6670 !important;
+}
+#chatTabPanel .conv-textbox:focus-visible {
+  border-color: #e32732 !important;
+}
+#chatTabPanel .conv-textbox[invalidInput="true"] {
+  border-color: #ff6670 !important;
+}
+#chatTabPanel .conv-counter[value^="-"] {
+  color: #ff6670 !important;
+}

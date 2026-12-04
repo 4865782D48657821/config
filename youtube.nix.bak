@@ -1,0 +1,55 @@
+{ config, pkgs, ... }:
+
+{
+  programs.mpv = {
+    enable = true;
+
+    config = {
+      ytdl-format = "bestvideo[height<=?720][vcodec^=avc1]+bestaudio/best[height<=?720]";
+      hwdec = "auto-safe";
+    };
+
+  };
+
+  home.packages = with pkgs; [
+    yt-dlp
+    ytfzf
+  ];
+
+  # MPV Fokus-Skript mit Start-Verzögerung
+  xdg.configFile."mpv/scripts/auto_audio_focus.lua".text = ''
+    local mp = require 'mp'
+    local user_no_video = false
+    local initialized = false
+
+    -- 1 Sekunde warten, bis das Fenster stabil geöffnet ist
+    mp.add_timeout(1.0, function()
+        initialized = true
+        if mp.get_property_native("focused") then
+            if not user_no_video and mp.get_property_native("vid") == "no" then
+                mp.set_property("vid", "auto")
+            end
+        end
+    end)
+
+    local function on_focus_change(name, focused)
+        if not initialized then return end
+        
+        if focused then
+            if not user_no_video and mp.get_property_native("vid") == "no" then
+                mp.set_property("vid", "auto")
+            end
+        else
+            if mp.get_property_native("vid") ~= "no" then
+                mp.set_property("vid", "no")
+            end
+        end
+    end
+
+    mp.observe_property("focused", "bool", on_focus_change)
+  '';
+
+  xdg.configFile."ytfzf/conf.sh".text = ''
+    YTFZF_PLAYER="mpv"
+  '';
+}

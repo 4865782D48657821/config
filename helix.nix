@@ -60,6 +60,16 @@
 
     # Falls du spezifische Sprachen-Server (LSP) brauchst
     languages = {
+      language-server.helix-gpt = {
+
+        command = "ssh";
+        args = [
+          "-T"
+          "-q"
+          "fast@192.168.10.12"
+          "helix-gpt --handler ollama --ollamaModel qwen2.5-coder:0.5b"
+        ];
+      };
       language = [
         {
           name = "nix";
@@ -73,6 +83,7 @@
         {
           name = "go";
           auto-format = true;
+          language-servers = [ "gopls" "helix-gpt" ];
         }
       ];
     };
